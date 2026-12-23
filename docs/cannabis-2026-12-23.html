@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Cannabis Research Daily &middot; 大麻成癮研究文獻日報 &middot; 2026年12月23日</title>
+<meta name="description" content="2026年12月23日 大麻成癮（Cannabis Use Disorder）研究文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #f6f1e8; --surface: #fffaf2; --line: #d8c5ab; --text: #2b2118; --muted: #766453; --accent: #8c4f2b; --accent-soft: #ead2bf; --card-bg: color-mix(in srgb, var(--surface) 92%, white); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at top, #fff6ea 0, var(--bg) 55%, #ead8c6 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(140,79,43,0.25); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); }
+  .badge-count { background: rgba(140,79,43,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(61,36,15,0.06); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(61,36,15,0.04); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: var(--accent); color: #fff7f0; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #5a7a3a; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(90,122,58,0.1); border-radius: 4px; }
+  .utility-mid { color: #9f7a2e; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(159,122,46,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(118,100,83,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(255,253,249,0.8); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff7f0; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(140,79,43,0.18); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 110px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #c47a4a); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .links-section { margin-top: 48px; display: flex; flex-direction: column; gap: 12px; animation: fadeUp 0.5s ease 0.4s both; }
+  .link-card { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(61,36,15,0.04); }
+  .link-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .link-icon { font-size: 28px; flex-shrink: 0; }
+  .link-name { font-size: 15px; font-weight: 700; color: var(--text); flex: 1; }
+  .link-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 80px; font-size: 11px; } .links-section { gap: 8px; } .link-card { padding: 14px 18px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">🌿</div>
+    <div class="header-text">
+      <h1>Cannabis Research Daily &middot; 大麻成癮研究文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月23日</span>
+        <span class="badge badge-count">📊 10 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA Nemotron</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日文獻趨勢</h2>
+    <p class="summary-text">今日文獻聚焦於大麻使用障礙的神經影像機制與政策調控兩大面向，其中功能性磁共振成像揭示成癮者對大麻線索的異常腦部反應，為成癮機制提供神經生物學證據；同時多篇政策研究顯示稅收與合法化影響使用率與態度，對公共衛生干預具有重要意義。</p>
+  </div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">⭐</span>今日精選 TOP Picks</div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#1</span>
+            <span class="emoji-icon">🧠</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>大麻使用障礙患者的大麻線索反應性：功能性磁共振成像研究</h3>
+          <p class="journal-source">Addiction (Abingdon, England) &middot; Cannabis cue reactivity in individuals with cannabis use disorder: A functional magnetic resonance imaging study.</p>
+          <p>此研究發現大麻使用障礙患者對大麻視覺線索的腦部反應顯著高於非使用者，涉及雙側上頂葉皮層與枕葉-小腦區域，支持線索誘發渴求為維持使用的關鍵機制，提示神經生物學標記可用於評估與干預。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">110名18-55歲參與者，其中78名符合大麻使用障礙診斷標準，32名非使用者對照組</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">無介入，為單次事件相關式視覺大麻線索反應性任務</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">大麻使用障礙組 vs 非使用者對照組</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">CUD組在雙側上頂葉皮層及後部枕葉-小腦區域對大麻線索表現出顯著更強的線索誘發激活；與CUD嚴重程度、近期大麻暴露、渴求及負面情緒症狀無顯著關聯</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">大麻使用障礙</span><span class="tag">大麻渴求</span><span class="tag">神經生物學</span><span class="tag">大麻神經影像</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43223691/" target="_blank" rel="noopener">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#2</span>
+            <span class="emoji-icon">💰</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>美國大麻消費稅與成年人大麻使用的關係</h3>
+          <p class="journal-source">The International journal on drug policy &middot; The relationship between excise taxes and cannabis use among US adults.</p>
+          <p>大麻消費稅提高與過去30天大麻使用機率降低顯著相關，每提高10%稅率約使使用機率下降13.5%，顯示稅收政策是降低成人大麻使用的有效公共衛生工具。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">美國成年人，限於開放娛樂性大麻市場並徵收消費稅的州（n=111,640）</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">州層級大麻消費稅政策</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">較高稅率 vs 較低稅率；娛樂性大麻合法化州 vs 非合法化州</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">過去30天大麻使用機率；稅彈性約-1.35</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">大麻政策</span><span class="tag">公共衛生</span><span class="tag">預防科學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43142796/" target="_blank" rel="noopener">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#3</span>
+            <span class="emoji-icon">🧬</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>親子間傳遞與未傳遞多基因風險評分與物質使用障礙：遺傳教養效應有限的證據</h3>
+          <p class="journal-source">Twin research and human genetics : the official journal of the International Society for Twin Studies &middot; Transmitted and Nontransmitted Polygenic Risk Scores and Substance Use Disorders: Limited Evidence of Genetic Nurture Effects in Young Adults.</p>
+          <p>研究發現父母傳遞的多基因風險評分與子女酒精使用障礙、大麻使用障礙及菸癮相關，但未發現強而有力的遺傳教養效應，顯示父母基因影響子女物質使用障礙主要透過直接基因傳遞而非養育環境。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">725至2719名青年雙胞胎及兄弟姊妹（Brisbane Longitudinal Twin Study）</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">傳遞與未傳遞多基因風險評分（物質特異性及廣義物質使用與障礙PRS）</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">傳遞PRS效應 vs 未傳遞PRS效應（遺傳教養）</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">DSM-5酒精使用障礙、大麻使用障礙、菸癮與每日菸量</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">大麻使用障礙</span><span class="tag">流行病學</span><span class="tag">預防科學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43225012/" target="_blank" rel="noopener">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#4</span>
+            <span class="emoji-icon">🤰</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>懷孕期間停止使用大麻在患有大麻使用障礙女性中的意涵：質性研究</h3>
+          <p class="journal-source">Journal of substance use and addiction treatment &middot; &quot;You can&#39;t just do whatever you want now&quot;: The meanings of ceasing cannabis use during pregnancy in women with cannabis use disorder.</p>
+          <p>質性訪談揭示懷孕與母職身份促使患有大麻使用障礙的女性停止使用大麻，核心主題為「清醒的選擇」，涉及負責任母職、母職中的感知損失與暫時放棄，提示醫療團隊應支持其持續決策過程。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">15名25-39歲、分娩6至36個月前的大麻使用障礙女性</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">懷孕期間自行決定停止使用大麻</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">無對照組（質性自然主義研究）</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">女性對懷孕期間停用大マス的意涵與經驗類別（負責任母職、感知損失、暫時放棄）</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">大麻使用障礙</span><span class="tag">社會決定因素</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43223460/" target="_blank" rel="noopener">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#5</span>
+            <span class="emoji-icon">💊</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>針對施暴者藥物濫用的個別化激勵方案對認知結果的影響：隨機對照試驗</h3>
+          <p class="journal-source">Addictive behaviors &middot; The impact of an individualized motivational plan for drug misuse on cognitive outcomes in batterers: a randomized controlled trial.</p>
+          <p>研究指出針對親密伴侶暴力施暴者中酒精與大麻濫用的個別化激勵方案，能顯著降低藥物濫用並改善認知彈性與規劃能力，提示藥物減少是恢復認知功能的關鍵。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">男性親密伴侶暴力施暴者（SBI+IMP組n=58；SBI+IMP-ADUPs組n=52）</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">標準施暴者介入計畫+針對藥物濫用問題的個別化激勵方案</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">SBI+IMP vs SBI+IMP-ADUPs（聚焦酒精及/或其他藥物使用問題）</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">工作記憶、處理速度、注意力、言語流暢度、認知彈性與規劃能力；酒精與大麻濫用減少程度</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">大麻成癮治療</span><span class="tag">動機式訪談</span><span class="tag">臨床試驗</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43222903/" target="_blank" rel="noopener">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#6</span>
+            <span class="emoji-icon">🚬</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>混用大麻與菸者的減害策略：歐洲與非歐洲比較的大型國際橫斷面研究</h3>
+          <p class="journal-source">The International journal on drug policy &middot; Harm reduction strategies for people who mix cannabis and tobacco: Findings from a large international cross-sectional study comparing Europeans versus non-Europeans.</p>
+          <p>研究發現近半數大麻使用者混用菸草，歐洲地區比例顯著高於非歐洲地區，許多使用者希望停止混用但面臨結構性障礙，建議政策應 discourage 混用並推廣無菸投與方式。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">來自22個國家、過去一年使用大麻者（n=16,089；平均年齡33.6歲；66%男性）</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">無介入，橫斷面調查大麻與菸草混用行為</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">歐洲受訪者 vs 非歐洲受訪者</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">混用行為、偏好、停止混用的認知促進因素及障礙</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">減害策略</span><span class="tag">公共衛生</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43111101/" target="_blank" rel="noopener">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#7</span>
+            <span class="emoji-icon">👨‍🎓</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>挪威高中生對娛樂性大麻合法化支持的意外下降：全國流行率、短期世俗趨勢與相關因素</h3>
+          <p class="journal-source">The International journal on drug policy &middot; Unexpected decline in support for recreational cannabis liberalization among high school students in Norway: National-level prevalence, short-term secular trends, and correlates.</p>
+          <p>挪威高中生對娛樂性大麻合法化的支持率從2021年的32.5%下降至2025年的23.5%，顯示年輕人大麻政策態度可能出現趨勢逆轉，與多項大麻相關變數顯著相關。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">挪威高中生兩組全國代表性樣本（n=6437；n=3490；n=2947）</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">無介入，2021至2025年間重複評估態度</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">不同年份樣本比較；支持與不支持合法化者比較</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">娛樂性大麻合法化支持率及其相關因素（過去一年使用、風險認知、社會動機等）</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">青少年大麻使用</span><span class="tag">大麻政策</span><span class="tag">流行病學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43126008/" target="_blank" rel="noopener">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#8</span>
+            <span class="emoji-icon">🌍</span>
+            <span class="utility-low">低實用性</span>
+          </div>
+          <h3>南非「大麻私人俱樂部」：基層實驗作為非洲中心大麻供應與減害政策的可行性檢視</h3>
+          <p class="journal-source">The International journal on drug policy &middot; Dagga Private Clubs: An examination of a grassroots experiment and its viability as an Afrocentric cannabis supply and harm reduction policy.</p>
+          <p>研究探討南非大麻私人俱樂部作為歐洲大麻社會俱樂部的本土化模式，透過社群集體種植與參與實施減害措施，可作為非洲大麻政策改革的非洲中心替代方案。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">南非大麻私人俱樂部參與者（基層實驗團體）</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">大麻私人俱樂部模式（社群集體種植與大麻供應）</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">商業化監管模式 vs 私人俱樂部模式</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">減害措施實施、社會文化與環境責任實踐、作為非洲中心大麻政策模式的可行性</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">大麻政策</span><span class="tag">社會決定因素</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43131881/" target="_blank" rel="noopener">閱讀原文 →</a>
+          </div>
+        </div></div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">📚</span>其他值得關注的文獻</div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">⚖️</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>華盛頓州大麻合法化後的大麻定罪趨勢：中斷時間序列分析</h3>
+          <p class="journal-source">The International journal on drug policy</p>
+          <p>大麻合法化後持有相關定罪顯著下降，但黑人青少年即時下降無統計學顯著性，種族差異持續存在，提示合法化未完全消除執法不公。</p>
+          <div class="card-footer">
+            <span class="tag">大麻政策</span><span class="tag">公共衛生</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43063610/" target="_blank" rel="noopener">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📢</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>一個市場，不同受眾：加拿大不同大麻消費特徵人群的公共衛生溝通觸及報告</h3>
+          <p class="journal-source">The International journal on drug policy</p>
+          <p>加拿大公共衛生溝通、警告訊息與商業推廣的觸及率分別為56.9%、62.0%與52.5%，不同消費特徵人群接觸資訊的方式存在顯著差異，提示監測需追蹤哪些消費者被觸及。</p>
+          <div class="card-footer">
+            <span class="tag">公共衛生</span><span class="tag">預防科學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43044195/" target="_blank" rel="noopener">PubMed →</a>
+          </div>
+        </div></div>
+
+  <div class="topic-section section"><div class="section-title"><span class="section-icon">📊</span>主題分佈</div>
+            <div class="topic-row">
+              <span class="topic-name">大麻使用障礙</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+              <span class="topic-count">4</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">大麻政策</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:75%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">公共衛生</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:75%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">流行病學</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">神經生物學</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">大麻神經影像</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">大麻渴求</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">大麻成癮治療</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">動機式訪談</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">臨床試驗</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">社會決定因素</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">預防科學</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">青少年大麻使用</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">減害策略</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">1</span>
+            </div></div>
+
+  <div class="keywords-section section"><div class="section-title"><span class="section-icon">🏷️</span>關鍵字</div><div class="keywords"><span class="keyword">Cannabis Use Disorder</span><span class="keyword">cue reactivity</span><span class="keyword">fMRI</span><span class="keyword">excise tax</span><span class="keyword">polygenic risk score</span><span class="keyword">pregnancy</span><span class="keyword">harm reduction</span><span class="keyword">legalization</span><span class="keyword">motivational interviewing</span></div></div>
+
+  <div class="links-section">
+    <a href="https://www.leepsyclinic.com/" class="link-card" target="_blank" rel="noopener">
+      <span class="link-icon">🏥</span>
+      <span class="link-name">李政洋身心診所首頁</span>
+      <span class="link-arrow">→</span>
+    </a>
+    <a href="https://blog.leepsyclinic.com/" class="link-card" target="_blank" rel="noopener">
+      <span class="link-icon">📬</span>
+      <span class="link-name">訂閱電子報</span>
+      <span class="link-arrow">→</span>
+    </a>
+    <a href="https://buymeacoffee.com/CYlee" class="link-card" target="_blank" rel="noopener">
+      <span class="link-icon">☕</span>
+      <span class="link-name">Buy Me a Coffee</span>
+      <span class="link-arrow">→</span>
+    </a>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed &middot; 分析模型：nvidia/nemotron-3.5-super-vl-120b-a12b</span>
+    <span><a href="https://github.com/u8901006/marijuna-addiction">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
